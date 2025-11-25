@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task 1</title>
+</head>
+<body>
+    <script>   
+
+    let ward = {
+        "Beds":[
+            {
+                "Bed Number":1,
+                "Bed Status":"Available"
+            },
+            {
+                "Bed Number":2,
+                "Bed Status":"Occupied"
+            }
+        ],
+        "Location":"B2",
+        "Number":"34",
+        "Status":"Available"
+    };
+
+    console.log(ward);
+
+
+    let toy1 = {"color":"red", "size":5, "soft":true};
+    console.log(toy1.color);
+    console.log(toy1["color"]);
+
+    let toy2 = {};
+    toy2.name = "Cardboard Box";
+    toy2.tags = ["Imagination", "Recyclable", "Cats"];
+    toy2.size = {
+        "Units" : "Inches",
+        "Width" : 10,
+        "Height" : 5,
+        "Depth" : 3
+    };
+    toy2.quantity = 2;
+
+    console.log(toy2.tags[1]);
+    console.log(toy2.size.Units);
+
+
+    let toy3 = toy1;
+
+    console.log(toy1.color);
+    console.log(toy3.color);
+    toy3.color = "blue";
+    console.log(toy3.color);
+    console.log(toy1.color);
+
+    </script>
+</body>
+</html>

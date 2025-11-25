@@ -1,0 +1,231 @@
+{
+	"info": {
+		"_postman_id": "bded18f7-5ef4-418e-a218-a9e0d6efa3ef",
+		"name": "Event Management API Collection",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "24688536"
+	},
+	"item": [
+		{
+			"name": "Add Event",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "urlencoded",
+					"urlencoded": [
+						{
+							"key": "name",
+							"value": "Event 1",
+							"type": "text"
+						},
+						{
+							"key": "description",
+							"value": "This is Event 1",
+							"type": "text"
+						},
+						{
+							"key": "startDate",
+							"value": "15/05/2023",
+							"type": "text"
+						},
+						{
+							"key": "startTime",
+							"value": "10:00",
+							"type": "text"
+						},
+						{
+							"key": "endDate",
+							"value": "15/05/2023",
+							"type": "text"
+						},
+						{
+							"key": "endTime",
+							"value": "19:00",
+							"type": "text"
+						}
+					]
+				},
+				"url": {
+					"raw": "localhost:3000/api/events",
+					"host": [
+						"localhost"
+					],
+					"port": "3000",
+					"path": [
+						"api",
+						"events"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get all events",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "localhost:3000/api/events",
+					"host": [
+						"localhost"
+					],
+					"port": "3000",
+					"path": [
+						"api",
+						"events"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get event by ID",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "localhost:3000/api/events/638b4149725ac14b0c4ffa27",
+					"host": [
+						"localhost"
+					],
+					"port": "3000",
+					"path": [
+						"api",
+						"events",
+						"638b4149725ac14b0c4ffa27"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get event by name",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "localhost:3000/api/events/name/Event 2",
+					"host": [
+						"localhost"
+					],
+					"port": "3000",
+					"path": [
+						"api",
+						"events",
+						"name",
+						"Event 2"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Update event name by ID",
+			"request": {
+				"method": "PUT",
+				"header": [],
+				"body": {
+					"mode": "urlencoded",
+					"urlencoded": [
+						{
+							"key": "name",
+							"value": "Event 1a",
+							"type": "text"
+						}
+					]
+				},
+				"url": {
+					"raw": "localhost:3000/api/events/638b4149725ac14b0c4ffa27",
+					"host": [
+						"localhost"
+					],
+					"port": "3000",
+					"path": [
+						"api",
+						"events",
+						"638b4149725ac14b0c4ffa27"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Update event info by event name",
+			"request": {
+				"method": "PUT",
+				"header": [],
+				"body": {
+					"mode": "urlencoded",
+					"urlencoded": [
+						{
+							"key": "name",
+							"value": "Event 2a",
+							"type": "text"
+						},
+						{
+							"key": "description",
+							"value": "This is event 2a",
+							"type": "text"
+						}
+					]
+				},
+				"url": {
+					"raw": "localhost:3000/api/events/name/Event 2",
+					"host": [
+						"localhost"
+					],
+					"port": "3000",
+					"path": [
+						"api",
+						"events",
+						"name",
+						"Event 2"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Delete event by ID",
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "localhost:3000/api/events/638b4149725ac14b0c4ffa27",
+					"host": [
+						"localhost"
+					],
+					"port": "3000",
+					"path": [
+						"api",
+						"events",
+						"638b4149725ac14b0c4ffa27"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Delete event by name",
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "localhost:3000/api/events/name/Event 2a",
+					"host": [
+						"localhost"
+					],
+					"port": "3000",
+					"path": [
+						"api",
+						"events",
+						"name",
+						"Event 2a"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        let square = {
+            length: 5,
+            color: "red",
+            getArea: function () {
+                return this.length * this.length;
+            }
+        }
+
+        let square2 = {
+            length: 5,
+            color: "red",
+            getArea: function () {
+                return this.length * this.length;
+            },
+            compare: function (sq) {
+                return(this.length == sq.length && this.color == sq.color);
+            }
+
+        }
+
+        console.log(square.getArea());
+        console.log(square2.compare(square));
+
+        // Exercise 1
+
+        let calculator = {
+            add: function (a,b) {
+                return a + b;
+            },
+            minus: function (a,b) {
+                return a - b;
+            },
+            times: function (a,b) {
+                return a * b;
+            },
+            divide: function (a,b) {
+                return a / b;
+            },
+
+        }
+
+        console.log(calculator.add(10,2));
+        console.log(calculator.minus(10,2));
+        console.log(calculator.times(10,2));
+        console.log(calculator.divide(10,2));
+
+    </script>
+</body>
+</html>
