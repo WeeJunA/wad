@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Event</title>
+</head>
+<body>
+    <header>
+        <a href="/">Home</a>
+        <div class="authenticatedSection">
+            <a href="/addEvent.html">Add New Event</a>
+            <a href="#" id="logoutLink">Logout</a>
+        </div>
+        <div class="unauthenticatedSection">
+            <a href="/login.html">Login</a>
+            <a href="/register.html">Register</a>
+        </div>
+    </header>
+
+    <div class="authenticatedSection">
+        <h1>Add Event</h1>
+        <form id="addEventForm">
+            <label for="name">Name:</label>
+            <input type="text" name="name" id="name" required><br>
+            <label for="description">Description:</label>
+            <input type="text" name="description" id="description" required><br>
+            <label for="startDate">Start date:</label>
+            <input type="text" name="startDate" id="startDate" required>
+            <label for="startTime">Start time:</label>
+            <input type="text" name="startTime" id="startTime" required><br>
+            <label for="endDate">End date:</label>
+            <input type="text" name="endDate" id="endDate" required>
+            <label for="endTime">End time:</label>
+            <input type="text" name="endTime" id="endTime" required><br>
+            <input type="submit" value="Add Event">
+        </form>
+        <div id="statusMessage"></div>
+    </div>
+    <div class="unauthenticatedSection">
+        <p>
+            You are not allowed to add new event. Please <a href="/login.html">login</a> first.
+        </p>
+    </div>
+
+    <script src="./js/jquery.min.js"></script>
+    <script src="./js/auth.js"></script>
+    <script src="./js/addEvent.js"></script>
+
+</body>
+</html>

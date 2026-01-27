@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travel Dashboard</title>
+    <style>body { font-family: sans-serif; padding: 20px; text-align: center; }</style>
+</head>
+<body>
+    <h1>✈️ My Travel Planner</h1>
+    <div id="exchange-rate" style="background:#263238; color:white; padding:10px; border-radius:5px; display:inline-block;">Loading Rate...</div>
+    <br><br>
+    <a href="login.html">Login</a> | <a href="register.html">Register</a>
+    <hr>
+    
+    <h2>My Trips</h2>
+    <div id="trips-container"></div>
+    
+    <h3>Create New Trip</h3>
+    <input id="title" placeholder="Title">
+    <input id="budget" placeholder="Budget">
+    <input type="date" id="start">
+    <input type="date" id="end">
+    <button onclick="createTrip()">Create</button>
+
+    <script>
+        fetch('https://api.exchangerate-api.com/v4/latest/SGD')
+            .then(res => res.json())
+            .then(data => document.getElementById('exchange-rate').innerText = `1 SGD = ${data.rates.JPY} JPY`);
+
+        fetch('/api/itineraries').then(res => res.json()).then(trips => {
+            const div = document.getElementById('trips-container');
+            trips.forEach(trip => {
+                div.innerHTML += `<div style="border:1px solid #ccc; margin:10px; padding:10px;">
+                    <h3>${trip.title}</h3>
+                    <a href="details.html?id=${trip._id}">View Details</a>
+                </div>`;
+            });
+        });
+
+        function createTrip() {
+            const title = document.getElementById('title').value;
+            const budget = document.getElementById('budget').value;
+            const startDate = document.getElementById('start').value;
+            const endDate = document.getElementById('end').value;
+            
+            fetch('/api/itineraries', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ title, budget, startDate, endDate })
+            }).then(() => window.location.reload());
+        }
+    </script>
+</body>
+</html>
