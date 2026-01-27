@@ -1,0 +1,32 @@
+<body>
+    <header>
+        <div class="authenticatedSection">
+            <a href="/">Home</a> | <a href="#" id="logoutLink">Logout</a>
+        </div>
+    </header>
+
+    <div class="authenticatedSection">
+        <h1>Add New Movie</h1>
+        <form id="addMovieForm">
+            <label>Title:</label>
+            <input type="text" name="title" required><br>
+            <label>Duration:</label>
+            <input type="number" name="duration" required><br>
+            
+            <label>Cinema:</label>
+            <select name="cinemaId" id="cinemaSelect" required>
+                <option value="">-- Select Cinema --</option>
+            </select><br>
+            
+            <input type="submit" value="Add Movie">
+        </form>
+        <div id="statusMessage"></div>
+    </div>
+
+    <div class="unauthenticatedSection">
+        <p>Please <a href="/login.html">login</a> first.</p>
+    </div>
+
+    <script src="./js/jquery.min.js"></script>
+    <script src="./js/auth.js"></script> <script src="./js/addMovie.js"></script>
+</body>
